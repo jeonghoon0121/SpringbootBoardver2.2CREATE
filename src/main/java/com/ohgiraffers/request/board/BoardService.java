@@ -1,0 +1,26 @@
+package com.ohgiraffers.request.board;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class BoardService {
+    private final BoardMapper boardMapper;
+
+    public BoardService(BoardMapper boardMapper) {
+        this.boardMapper = boardMapper;
+    }
+
+    public List<BoardDTO> findAllBoards() {
+        System.out.println(boardMapper.findAllBoards());
+        return boardMapper.findAllBoards();
+
+    }
+    @Transactional
+    public void addNewBoard(BoardDTO newBoardDTO) {
+        boardMapper.addNewBoard(newBoardDTO);
+
+    }
+}

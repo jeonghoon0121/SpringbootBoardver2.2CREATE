@@ -1,0 +1,13 @@
+package com.ohgiraffers.request.post;
+
+
+import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
+
+@Mapper
+public interface PostMapper {
+    List<PostDTO> findAllPosts();
+
+    void addNewPost(PostDTO newPostDTO);
+}
