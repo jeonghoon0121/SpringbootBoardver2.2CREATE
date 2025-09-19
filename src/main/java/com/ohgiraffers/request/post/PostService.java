@@ -19,6 +19,7 @@ public class PostService {
     }
     @Transactional
     public void addNewPost(PostDTO newPostDTO) {
+        newPostDTO.setCreatedAt(java.time.LocalDateTime.now());
         postMapper.addNewPost(newPostDTO);
     }
 }

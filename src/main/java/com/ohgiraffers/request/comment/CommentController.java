@@ -1,9 +1,12 @@
 package com.ohgiraffers.request.comment;
 
+import com.ohgiraffers.request.post.PostDTO;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -24,6 +27,14 @@ public class CommentController {
         System.out.println(commentDTOList);
         model.addAttribute("commentDTOList",commentDTOList);
         return "comment/list";
+    }
+    @GetMapping("/add")
+    public void addPost(){}
+    @PostMapping("/add")
+    public String addComment(CommentDTO newCommentDTO, RedirectAttributes rttr){
+        commentService.addNewComment(newCommentDTO);
+        rttr.addFlashAttribute("successMessage", "댓글작성");
+        return "redirect:/comment/list";
     }
 
 }

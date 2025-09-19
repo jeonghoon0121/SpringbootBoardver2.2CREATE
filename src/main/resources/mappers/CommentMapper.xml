@@ -26,4 +26,26 @@
         FROM comments
         ORDER by comment_id
     </select>
+    <insert id="addNewComment" parameterType="com.ohgiraffers.request.comment.CommentDTO">
+        INSERT INTO comments
+        (
+        post_id,
+        author_id,
+        password,
+        content,
+        ip_hash,
+        created_at,
+        updated_at
+        )
+        VALUES
+        (
+        #{ postId }
+        ,#{ authorId }
+        ,#{ password }
+        ,#{ content }
+        ,#{ ipHash }
+        ,#{ createdAt }
+        ,#{ updatedAt }
+        )
+    </insert>
 </mapper>
